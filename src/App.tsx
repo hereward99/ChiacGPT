@@ -47,7 +47,7 @@ export default function App() {
   const clearChat = () => {
     setMessages([{
       role: 'model',
-      text: "Kitchen party reset! On recommence à zéro, chummy. De quoi tu veux talk-er astheure?"
+      text: "Kitchen party reset! On recommence à zéro, chummy. De quoi tu veux jaser astheure?"
     }]);
   };
 
@@ -143,7 +143,7 @@ export default function App() {
                       {msg.role === 'model' && msg.text.includes("?") && (
                          <div className="mt-4 pt-4 border-t border-natural-sidebar flex flex-wrap gap-2">
                            <button className="text-[10px] font-bold uppercase tracking-widest bg-natural-sidebar px-4 py-2 rounded-full hover:bg-natural-border transition-colors">Voir ça</button>
-                           <button className="text-[10px] font-bold uppercase tracking-widest bg-natural-sidebar px-4 py-2 rounded-full hover:bg-natural-border transition-colors">Parler avec chummy</button>
+                           <button className="text-[10px] font-bold uppercase tracking-widest bg-natural-sidebar px-4 py-2 rounded-full hover:bg-natural-border transition-colors">Parler avec Chummy</button>
                          </div>
                       )}
                     </div>

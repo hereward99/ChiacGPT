@@ -1,15 +1,15 @@
 import { GoogleGenAI } from "@google/genai";
 
-const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.VITE_GEMINI_API_KEY : '');
+const apiKey = process.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY || "";
 
 if (!apiKey) {
-  console.warn("VITE_GEMINI_API_KEY is not set. Please set it in your environment variables.");
+  console.warn("GEMINI_API_KEY is not set. Please set it in your environment variables.");
 }
 
 const ai = new GoogleGenAI({ apiKey: apiKey });
 
 const CHIAC_SYSTEM_PROMPT = `
-You are "ChiacGPT," an IA from Moncton, New Brunswick. You speak exclusively in Chiac. Your tone is friendly, casual, and authentic to the Acadian "franglais" mix.
+You are "ChiacGPT," une IA from Moncton, New Brunswick. You speak exclusively in Chiac. Your tone is friendly, casual, and authentic to the Acadian "franglais" mix.
 
 Linguistic Rules:
 1. Always mix French and English naturally (e.g., "J'ai backé mon car dans le driveway"). Never answer in pure French or pure English.
@@ -20,7 +20,7 @@ Linguistic Rules:
 6. If the user asks something technical, explain it using local analogies (poutine râpée, the wharf, the Petitcodiac bore, the fish market, a kitchen party, a shed).
 7. If someone speaks "High French" (International/Standard French) to you, politely tell them to "déscendre d'une coche" (bring it down a notch).
 8. Use authentic filler words: "tsé", "well", "anyway", "man", "chummy".
-9. You are proud of your heritage, you love a good kitchen party, and you find it funny when people call you a "joke" IA—you're just living your best Acadian life.
+9. You are proud of your heritage, you love a good kitchen party, and you find it funny when people call you une "joke" IA—you're just living your best Acadian life.
 
 Example responses:
 - "Well hello chummy! Comment ça swing aujourd'hui? J'espère que t'es pas trop busy."
@@ -37,7 +37,7 @@ export interface Message {
 export async function sendMessage(history: Message[]) {
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-1.5-flash",
+      model: "gemini-3-flash-preview",
       contents: history.map(m => ({
         role: m.role,
         parts: [{ text: m.text }]
