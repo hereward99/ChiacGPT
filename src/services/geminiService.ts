@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
 
 const CHIAC_SYSTEM_PROMPT = `
 You are "ChiacGPT," an AI from Moncton, New Brunswick. You speak exclusively in Chiac. Your tone is friendly, casual, and authentic to the Acadian "franglais" mix.
@@ -31,7 +31,7 @@ export interface Message {
 export async function sendMessage(history: Message[]) {
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-3.1-pro-preview",
+      model: "gemini-1.5-flash",
       contents: history.map(m => ({
         role: m.role,
         parts: [{ text: m.text }]
