@@ -31,7 +31,7 @@ export interface Message {
 export async function sendMessage(history: Message[]) {
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-1.5-flash",
+      model: "gemini-1.5-pro",
       contents: history.map(m => ({
         role: m.role,
         parts: [{ text: m.text }]
