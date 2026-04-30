@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-natural-bg: #F5F5F0;
+  --color-natural-text: #4A4A40;
+  --color-natural-heading: #3A3A2A;
+  --color-natural-border: #D1D1C6;
+  --color-natural-accent: #5A5A40;
+  --color-natural-sidebar: #EBEBE0;
+}
+
+@layer base {
+  body {
+    @apply bg-natural-bg text-natural-text font-sans;
+  }
+}
+
+.acadian-bg {
+  background: linear-gradient(90deg, var(--color-acadian-blue) 33.3%, var(--color-acadian-white) 33.3%, var(--color-acadian-white) 66.6%, var(--color-acadian-red) 66.6%);
+}
+
