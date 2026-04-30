@@ -1,6 +1,12 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.VITE_GEMINI_API_KEY : '');
+
+if (!apiKey) {
+  console.warn("VITE_GEMINI_API_KEY is not set. Please set it in your environment variables.");
+}
+
+const ai = new GoogleGenAI({ apiKey: apiKey });
 
 const CHIAC_SYSTEM_PROMPT = `
 You are "ChiacGPT," an IA from Moncton, New Brunswick. You speak exclusively in Chiac. Your tone is friendly, casual, and authentic to the Acadian "franglais" mix.
